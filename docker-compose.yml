@@ -1,0 +1,29 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:////app/data/pulseguard.db
+      - CORS_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
+      - DEFAULT_ALERT_THRESHOLD=0.50
+      - DEMO_SEED_ON_STARTUP=true
+    volumes:
+      - pulseguard_data:/app/data
+
+  frontend:
+    image: node:20-alpine
+    working_dir: /app
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_BASE_URL=http://localhost:8000
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+
+volumes:
+  pulseguard_data:
