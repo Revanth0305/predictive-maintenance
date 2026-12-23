@@ -1,5 +1,9 @@
 # PulseGuard PdM
 
+> **Live Demo:** [pulseguard-pdm.netlify.app](https://pulseguard-pdm.netlify.app) · **API:** [pulseguard-pdm-api-production.up.railway.app](https://pulseguard-pdm-api-production.up.railway.app) · **Swagger Docs:** [/docs](https://pulseguard-pdm-api-production.up.railway.app/docs)
+>
+> *Live dual-model Scikit-learn workbench with interactive 7-sensor What-If Simulator, 1-click Auto Degradation Replay, Model Lab (ROC-AUC / F1 / Confusion Matrix / Retrain), and alert work-order tracking.*
+
 Industrial **Predictive Maintenance & Dual-Model Anomaly Detection** platform built with **FastAPI**, **Scikit-learn**, **SQLAlchemy**, and **React + TypeScript + Recharts**.
 
 > **Zero paid APIs or external keys required.** Trains, evaluates, versions, and serves real Scikit-learn models locally in seconds via Joblib.
